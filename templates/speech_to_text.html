@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Speech to Text{% endblock %}
+{% block content %}
+<div class="tool">
+  <h1 class="hero-title">Turn speech into text</h1>
+
+  <div class="tool-card">
+    <div id="idle" class="tool-input" style="min-height:90px">
+      <span class="text-secondary">Press the microphone and let the person speak, or upload an audio file.</span>
+    </div>
+    <div id="recording" class="tool-input d-none d-flex align-items-center gap-3" style="min-height:90px" role="status">
+      <span class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="fs-4 fw-semibold">Listening… <span id="timer">0:00</span></span>
+    </div>
+
+    <div class="tool-bar">
+      <label class="btn btn-outline-secondary btn-square mb-0" title="Upload an audio file" for="fileInput">
+        <i class="bi bi-paperclip" aria-hidden="true"></i><span class="visually-hidden">Upload an audio file</span>
+      </label>
+      <input type="file" id="fileInput" accept="audio/*,video/*" class="d-none">
+      <div class="pill muted">English</div>
+      <input class="form-control pill w-auto flex-grow-1" style="max-width:340px" id="hint" maxlength="500"
+             placeholder="Names or topic (optional)" aria-label="Names or topic, helps recognition">
+      <div class="spacer"></div>
+      <button id="btnMic" class="btn btn-brand btn-square" title="Start recording" aria-label="Start recording">
+        <i class="bi bi-mic-fill" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="busy" class="result d-none"><div class="result-card"><p class="mb-2">Writing it down…</p><div class="progress-line"><div></div></div></div></div>
+
+  {% set actions = ['copy', 'sign', 'translate'] %}
+  {% include "_result.html" %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+<script src="{{ url_for('static', filename='js/speech_to_text.js') }}"></script>
+{% endblock %}

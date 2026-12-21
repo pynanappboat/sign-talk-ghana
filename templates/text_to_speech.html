@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Text to Speech{% endblock %}
+{% block content %}
+<div class="tool">
+  <h1 class="hero-title">Give your words a voice</h1>
+
+  <form class="tool-card" id="form">
+    <label for="text" class="visually-hidden">Text to speak</label>
+    <textarea id="text" class="tool-input" maxlength="4096" placeholder="Type what you want to say…"></textarea>
+    <div class="tool-bar">
+      <select class="form-select pill-select w-auto" id="voice" aria-label="Voice">
+        <option value="default-female">Female voice</option>
+        <option value="default-male">Male voice</option>
+      </select>
+      <div class="spacer"></div>
+      <span class="count" id="count"></span>
+      <button class="btn btn-brand" id="btnGo" type="submit">Speak</button>
+    </div>
+  </form>
+
+  <div class="d-flex flex-wrap gap-2 justify-content-center mt-3" aria-label="Quick phrases">
+    <button class="btn btn-sm btn-outline-secondary rounded-pill quick">Hello, I am Deaf. I use sign language.</button>
+    <button class="btn btn-sm btn-outline-secondary rounded-pill quick">Please write it down or type it for me.</button>
+    <button class="btn btn-sm btn-outline-secondary rounded-pill quick">Can you speak slowly and face me?</button>
+    <button class="btn btn-sm btn-outline-secondary rounded-pill quick">Thank you for your patience.</button>
+  </div>
+
+  <div id="result" class="result d-none" aria-live="polite">
+    <div class="result-card">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <span id="playing" class="d-none align-items-center gap-2 fw-semibold" role="status">
+          <span class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span> Speaking aloud…
+        </span>
+        <span id="done" class="text-secondary d-none"><i class="bi bi-check2-circle"></i> Finished speaking</span>
+      </div>
+      <audio id="audio" controls class="w-100"></audio>
+      <p class="result-text fs-5 mt-3 mb-0" id="spokenText"></p>
+      <div class="result-actions">
+        <button class="btn btn-outline-secondary" id="btnReplay"><i class="bi bi-arrow-repeat"></i> Say it again</button>
+        <a class="btn btn-outline-secondary" id="btnDownload" download="signtalk-speech.mp3"><i class="bi bi-download"></i> Download MP3</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/text_to_speech.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Sign to Text{% endblock %}
+{% block content %}
+<div class="tool">
+  <h1 class="hero-title">Turn your signs into text</h1>
+
+  <div class="tool-card">
+    <div id="camWrap" class="cam-wrap d-none">
+      <video id="cam" autoplay playsinline muted aria-label="Your camera"></video>
+      <span id="camStatus" class="badge rounded-pill text-bg-secondary fs-6 cam-status" role="status">Off</span>
+      <div id="camCaption" class="cam-caption d-none" aria-live="polite"></div>
+      <div id="speakingBadge" class="badge rounded-pill text-bg-warning fs-6 d-none" style="position:absolute;top:12px;right:12px" role="status"><i class="bi bi-volume-up-fill"></i> Speaking aloud…</div>
+    </div>
+    <p id="placeholder" class="tool-input mb-0" style="min-height:90px">Turn on the camera and sign, or upload a video of signing.</p>
+
+    <div class="tool-bar">
+      <label class="btn btn-outline-secondary btn-square mb-0" title="Upload a video" for="fileInput">
+        <i class="bi bi-paperclip" aria-hidden="true"></i><span class="visually-hidden">Upload a video</span>
+      </label>
+      <input type="file" id="fileInput" accept="video/*" class="d-none">
+      <select class="form-select pill-select w-auto" id="model" aria-label="Speed or accuracy">
+        <option value="iris.5.glimpse">Fastest</option>
+        <option value="iris.5.glance" selected>Balanced</option>
+        <option value="iris.5.view">More accurate</option>
+        <option value="iris.5.gaze">Most accurate</option>
+      </select>
+      <div class="pill d-flex align-items-center gap-2">
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input" type="checkbox" id="auto">
+          <label class="form-check-label" for="auto">Hands-free</label>
+        </div>
+      </div>
+      <div class="pill d-flex align-items-center gap-2">
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input" type="checkbox" id="autoSpeak">
+          <label class="form-check-label" for="autoSpeak">Speak live</label>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <button id="btnSign" class="btn btn-gold d-none sign-btn" aria-pressed="false">
+        <i class="bi bi-hand-index-thumb-fill"></i> <span>Start signing</span> <kbd class="ms-1">Space</kbd>
+      </button>
+      <button id="btnCam" class="btn btn-brand d-inline-flex align-items-center gap-2">
+        <i class="bi bi-camera-video-fill" aria-hidden="true"></i> <span>Start camera</span>
+      </button>
+    </div>
+    <p id="hint" class="small text-secondary mt-2 mb-0"></p>
+  </div>
+
+  {% set actions = ['copy', 'speak', 'sign', 'translate'] %}
+  {% include "_result.html" %}
+  <div id="busy" class="result d-none"><div class="result-card"><p class="mb-2">Translating your video…</p><div class="progress-line"><div></div></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sign_to_text.js') }}"></script>
+{% endblock %}

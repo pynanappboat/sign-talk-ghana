@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="tool">
+  <div class="home-greet">Akwaaba!</div>
+  <p class="hero-sub mt-0">Sign, speak, read and listen. American Sign Language ↔ English, live.</p>
+
+  <div class="cta-card mb-4">
+    <div class="flex-grow-1">
+      <h2><i class="bi bi-chat-square-dots me-2" aria-hidden="true"></i>Start a two-way conversation</h2>
+      <p>You sign, they hear English. They talk, you read big captions or watch the avatar sign.</p>
+    </div>
+    <a class="btn btn-gold d-inline-flex align-items-center gap-2" href="/conversation">
+      <i class="bi bi-broadcast" aria-hidden="true"></i> Open conversation</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-sm-6 col-xl-3">
+      <a class="model-card" href="/sign-to-text">
+        <div class="model-icon mi-slr" aria-hidden="true">SLR</div>
+        <h3>Sign to Text</h3>
+        <p>Sign to your camera or upload a video. Get English text. Powered by IRIS 5.</p>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a class="model-card" href="/text-to-sign">
+        <div class="model-icon mi-avatar" aria-hidden="true">Avatar</div>
+        <h3>Text to Sign</h3>
+        <p>Type English and watch an avatar sign it in ASL.</p>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a class="model-card" href="/speech-to-text">
+        <div class="model-icon mi-stt" aria-hidden="true">STT</div>
+        <h3>Speech to Text</h3>
+        <p>Record someone speaking, or upload audio. Read every word.</p>
+      </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <a class="model-card" href="/text-to-speech">
+        <div class="model-icon mi-tts" aria-hidden="true">TTS</div>
+        <h3>Text to Speech</h3>
+        <p>Type what you want to say and let SignTalk say it out loud.</p>
+      </a>
+    </div>
+  </div>
+
+  <p class="text-center text-secondary small mt-4 mb-0">
+    Built by a Deaf developer in Ghana. Recognizes American Sign Language today. Ghanaian Sign Language grew from ASL.
+  </p>
+</div>
+{% endblock %}

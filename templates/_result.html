@@ -1,0 +1,22 @@
+{# Shared result card. Include with: {% set actions = ['copy','speak','sign','translate'] %} #}
+<div class="result d-none" id="result" aria-live="polite">
+  <div class="result-card">
+    <div id="resultBody">
+      <div class="result-text" id="resultText"></div>
+    </div>
+    <div class="result-actions">
+      {% if 'copy' in actions %}<button class="btn btn-outline-secondary" data-act="copy"><i class="bi bi-clipboard"></i> Copy</button>{% endif %}
+      {% if 'speak' in actions %}<button class="btn btn-outline-secondary" data-act="speak"><i class="bi bi-volume-up"></i> Speak</button>{% endif %}
+      {% if 'sign' in actions %}<button class="btn btn-outline-secondary" data-act="sign"><i class="bi bi-person-video3"></i> Sign it with the avatar</button>{% endif %}
+      {% if 'listen' in actions %}<button class="btn btn-outline-secondary" data-act="listen"><i class="bi bi-soundwave"></i> Open in Text to Speech</button>{% endif %}
+      {% if 'translate' in actions %}
+      <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-translate"></i> Translate</button>
+        <ul class="dropdown-menu" data-role="langmenu"></ul>
+      </div>
+      {% endif %}
+    </div>
+    <div class="translated d-none" data-role="translated"></div>
+  </div>
+</div>

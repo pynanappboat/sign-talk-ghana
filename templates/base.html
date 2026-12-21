@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SignTalk{% endblock %} · SignTalk</title>
+  <meta name="description" content="SignTalk: sign, speak, read and listen. American Sign Language to English and back, live, on the Sign-Speak API.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+  <script>
+    // Apply saved display settings before paint, so the page does not flash.
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("signtalk.global") || "{}");
+        if (s.scale) document.documentElement.style.setProperty("--text-scale", s.scale);
+        if (s.caption) document.documentElement.style.setProperty("--caption-size", s.caption + "px");
+        if (localStorage.getItem("signtalk.sidebar") === "collapsed") document.documentElement.classList.add("sidebar-collapsed");
+        if (s.hc) document.addEventListener("DOMContentLoaded", function () { document.body.classList.add("hc"); });
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="{{ page }}">
+<a class="visually-hidden-focusable skip-link" href="#content">Skip to content</a>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <a class="brand" href="/" aria-label="SignTalk home">
+        <span class="brand-mark"><i class="bi bi-hand-index-thumb-fill" aria-hidden="true"></i></span>
+        <span class="brand-text hide-collapsed">Sign<span>Talk</span></span>
+      </a>
+      <button class="icon-btn hide-collapsed d-none d-lg-inline-grid" id="btnCollapse" title="Collapse menu" aria-label="Collapse menu">
+        <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="side-nav">
+      <a href="/" class="{{ 'active' if page == 'home' }}" {{ 'aria-current=page' if page == 'home' }} title="Home">
+        <i class="bi bi-house" aria-hidden="true"></i><span class="hide-collapsed">Home</span></a>
+      <a href="/conversation" class="{{ 'active' if page == 'conversation' }}" {{ 'aria-current=page' if page == 'conversation' }} title="Conversation">
+        <i class="bi bi-chat-square-dots" aria-hidden="true"></i><span class="hide-collapsed">Conversation</span></a>
+
+      <div class="nav-section hide-collapsed">Models</div>
+      <a href="/sign-to-text" class="{{ 'active' if page == 'sign' }}" {{ 'aria-current=page' if page == 'sign' }} title="Sign to Text">
+        <i class="bi bi-hand-index-thumb" aria-hidden="true"></i><span class="hide-collapsed">Sign to Text</span><span class="tag hide-collapsed">SLR</span></a>
+      <a href="/text-to-sign" class="{{ 'active' if page == 'avatar' }}" {{ 'aria-current=page' if page == 'avatar' }} title="Text to Sign">
+        <i class="bi bi-person-video3" aria-hidden="true"></i><span class="hide-collapsed">Text to Sign</span><span class="tag hide-collapsed">Avatar</span></a>
+      <a href="/speech-to-text" class="{{ 'active' if page == 'speech' }}" {{ 'aria-current=page' if page == 'speech' }} title="Speech to Text">
+        <i class="bi bi-mic" aria-hidden="true"></i><span class="hide-collapsed">Speech to Text</span><span class="tag hide-collapsed">STT</span></a>
+      <a href="/text-to-speech" class="{{ 'active' if page == 'tts' }}" {{ 'aria-current=page' if page == 'tts' }} title="Text to Speech">
+        <i class="bi bi-soundwave" aria-hidden="true"></i><span class="hide-collapsed">Text to Speech</span><span class="tag hide-collapsed">TTS</span></a>
+    </nav>
+
+    <div class="side-bottom">
+      <button class="link" data-bs-toggle="modal" data-bs-target="#settingsModal" title="Settings">
+        <i class="bi bi-gear" aria-hidden="true"></i><span class="hide-collapsed">Settings</span></button>
+      <a class="link" href="https://docs.sign-speak.com/" target="_blank" rel="noopener" title="About the API">
+        <i class="bi bi-info-circle" aria-hidden="true"></i><span class="hide-collapsed">Powered by Sign-Speak</span></a>
+      <div class="made-in">
+        <div class="badge-gh" aria-hidden="true">GH</div>
+        <div class="hide-collapsed"><b>Deaf-led</b><small>Made in Ghana · ASL ↔ English</small></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button class="icon-btn d-lg-none" id="btnMenu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <button class="icon-btn d-none" id="btnExpand" title="Expand menu" aria-label="Expand menu"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        {% block topbar_actions %}{% endblock %}
+        {% if page != 'home' %}
+        <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#historyPanel" title="History" aria-label="History">
+          <i class="bi bi-clock-history" aria-hidden="true"></i></button>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <div id="globalError" class="alert alert-danger d-none mx-auto" style="max-width:1020px" role="alert"></div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<!-- History -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="historyPanel" aria-labelledby="historyTitle">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title h5" id="historyTitle">History</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="historyList"></div>
+    <button class="btn btn-outline-secondary btn-sm mt-2" id="historyClear"><i class="bi bi-trash"></i> Clear history</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="settingsTitle">Settings</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="setScale">Text size</label>
+        <input type="range" class="form-range mb-3" id="setScale" min="0.9" max="1.5" step="0.05" value="1">
+        <label class="form-label" for="setCaption">Caption size (live captions)</label>
+        <input type="range" class="form-range mb-3" id="setCaption" min="18" max="56" step="2" value="30">
+        <label class="form-label" for="setVoice">Voice for speaking</label>
+        <select class="form-select mb-3" id="setVoice">
+          <option value="default-female">Female</option>
+          <option value="default-male">Male</option>
+        </select>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="setHc">
+          <label class="form-check-label" for="setHc">High contrast</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

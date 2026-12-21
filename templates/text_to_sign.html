@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Text to Sign{% endblock %}
+{% block content %}
+<div class="tool">
+  <h1 class="hero-title">Turn text into sign language</h1>
+
+  <form class="tool-card" id="form">
+    <label for="text" class="visually-hidden">Text for the avatar to sign</label>
+    <textarea id="text" class="tool-input" maxlength="10000" placeholder="What do you want the avatar to sign…"></textarea>
+    <div class="tool-bar">
+      <select class="form-select pill-select w-auto" id="avatar" aria-label="Avatar">
+        <option value="default-female">Female signer</option>
+        <option value="default-male">Male signer</option>
+        <option value="v2-subject-1">Signer 1 (new)</option>
+        <option value="v2-subject-2">Signer 2 (new)</option>
+        <option value="v2-subject-3">Signer 3 (new)</option>
+      </select>
+      <div class="pill muted">ASL</div>
+      <div class="spacer"></div>
+      <span class="count" id="count"></span>
+      <button class="btn btn-brand" id="btnGo" type="submit">Generate</button>
+    </div>
+  </form>
+
+  <div id="busy" class="result d-none" aria-live="polite">
+    <div class="result-card">
+      <p class="mb-2" id="busyText">Making your signing video…</p>
+      <div class="progress-line"><div></div></div>
+    </div>
+  </div>
+
+  <div id="result" class="result d-none" aria-live="polite">
+    <div class="result-card">
+      <video id="video" class="avatar-video" controls playsinline aria-label="Signing avatar video"></video>
+      <p class="mt-3 mb-0 result-text fs-5" id="signedText"></p>
+      <div class="result-actions">
+        <button class="btn btn-outline-secondary" id="btnReplay"><i class="bi bi-arrow-repeat"></i> Replay</button>
+        <button class="btn btn-outline-secondary" id="btnSlow"><i class="bi bi-speedometer"></i> <span>Slower</span></button>
+        <a class="btn btn-outline-secondary" id="btnDownload" download="signtalk-avatar.mp4"><i class="bi bi-download"></i> Download</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/text_to_sign.js') }}"></script>
+{% endblock %}
